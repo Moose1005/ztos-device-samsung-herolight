@@ -1,0 +1,16 @@
+From: Ivaylo Ivanov <ivo.ivanov.ivanov1@gmail.com>
+Subject: [PATCH] dt-bindings: serial: samsung: add samsung,exynos8890-uart compatible
+Source: https://lkml.iu.edu/2509.1/05805.html
+
+diff --git a/Documentation/devicetree/bindings/serial/samsung_uart.yaml b/Documentation/devicetree/bindings/serial/samsung_uart.yaml
+index 1a1f991d5..6ebe8a869 100644
+--- a/Documentation/devicetree/bindings/serial/samsung_uart.yaml
++++ b/Documentation/devicetree/bindings/serial/samsung_uart.yaml
+@@ -49,6 +49,7 @@ properties:
+       - items:
+           - enum:
+               - samsung,exynos7870-uart
++              - samsung,exynos8890-uart
+           - const: samsung,exynos8895-uart
+ 
+   reg:

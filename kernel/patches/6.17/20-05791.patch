@@ -1,0 +1,18 @@
+From: Ivaylo Ivanov <ivo.ivanov.ivanov1@gmail.com>
+Subject: [PATCH] dt-bindings: usb: samsung,exynos-dwc3 add exynos8890 compatible
+Source: https://lkml.iu.edu/2509.1/05791.html
+
+diff --git a/Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml b/Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml
+index 6d39e5066..6ecbf53d8 100644
+--- a/Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml
++++ b/Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml
+@@ -21,6 +21,9 @@ properties:
+           - samsung,exynos7870-dwusb3
+           - samsung,exynos850-dwusb3
+           - samsung,exynosautov920-dwusb3
++      - items:
++          - const: samsung,exynos8890-dwusb3
++          - const: samsung,exynos7-dwusb3
+       - items:
+           - const: samsung,exynos990-dwusb3
+           - const: samsung,exynos850-dwusb3

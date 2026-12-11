@@ -1,0 +1,28 @@
+# Draft entry for ztos-devices/devices/samsung-herolight/device.toml.
+# Submit separately after the device repository is public and reproducible.
+
+[device]
+codename = "samsung-herolight"
+name = "Samsung Galaxy S7"
+arch = "aarch64"
+status = "untested"
+origin = "native"
+
+[source.native]
+repo = "https://github.com/Moose1005/ztos-device-samsung-herolight"
+commit = ""
+
+[kernel]
+mainline = true
+version = "6.17.0+herolte-patches"
+soc = "exynos8890"
+gpu_driver = "panfrost"
+
+[boot]
+flash_method = "twrp"
+rootfs_target = "userdata"
+
+[ztmetro]
+scale = 2.5
+vibrator = "auto"
+rotation = 0

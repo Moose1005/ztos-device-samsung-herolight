@@ -1,0 +1,19 @@
+From: Ivaylo Ivanov <ivo.ivanov.ivanov1@gmail.com>
+Subject: [PATCH] dt-bindings: i2c: exynos5: add samsung,exynos8890-hsi2c compatible
+Source: https://lkml.iu.edu/2509.1/05812.html
+
+diff --git a/Documentation/devicetree/bindings/i2c/i2c-exynos5.yaml b/Documentation/devicetree/bindings/i2c/i2c-exynos5.yaml
+index 7ae8c7b1d..ead1818c7 100644
+--- a/Documentation/devicetree/bindings/i2c/i2c-exynos5.yaml
++++ b/Documentation/devicetree/bindings/i2c/i2c-exynos5.yaml
+@@ -33,6 +33,10 @@ properties:
+               - samsung,exynos7870-hsi2c
+               - tesla,fsd-hsi2c
+           - const: samsung,exynos7-hsi2c
++      - items:
++          - enum:
++              - samsung,exynos8890-hsi2c
++          - const: samsung,exynos8895-hsi2c
+       - items:
+           - enum:
+               - google,gs101-hsi2c

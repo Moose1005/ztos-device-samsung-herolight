@@ -1,0 +1,26 @@
+From: Moose1005 <Moose1005@users.noreply.github.com>
+Subject: [PATCH] serial: samsung: allow selecting the UART array size
+Origin: local Herolight integration patch
+
+CONFIG_SERIAL_SAMSUNG_UARTS has no Kconfig prompt, so olddefconfig always
+restores its default of four and silently discards a config-fragment value.
+Herolte enables serial_4, which needs an array larger than four entries.
+Expose the existing integer and retain its default for other machines.
+
+---
+ drivers/tty/serial/Kconfig | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/tty/serial/Kconfig b/drivers/tty/serial/Kconfig
+--- a/drivers/tty/serial/Kconfig
++++ b/drivers/tty/serial/Kconfig
+@@ -230,7 +230,8 @@ config SERIAL_SAMSUNG
+ 	  Choose Y/M here only if you build for such SoC.
+ 
+ config SERIAL_SAMSUNG_UARTS
+-	int
++	int "Number of available Samsung UART ports"
++	range 1 16
+ 	depends on SERIAL_SAMSUNG
+ 	default 4
+ 	help

@@ -1,0 +1,27 @@
+From: Ivaylo Ivanov <ivo.ivanov.ivanov1@gmail.com>
+Subject: [PATCH] dt-bindings: pinctrl: samsung: add exynos8890 compatible
+Source: https://lkml.iu.edu/2509.1/05878.html
+
+diff --git a/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl.yaml
+index de8460856..ffd3e2dd2 100644
+--- a/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl.yaml
++++ b/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl.yaml
+@@ -55,6 +55,7 @@ properties:
+       - samsung,exynos7870-pinctrl
+       - samsung,exynos7885-pinctrl
+       - samsung,exynos850-pinctrl
++      - samsung,exynos8890-pinctrl
+       - samsung,exynos8895-pinctrl
+       - samsung,exynos9810-pinctrl
+       - samsung,exynos990-pinctrl
+@@ -136,7 +137,9 @@ allOf:
+       properties:
+         compatible:
+           contains:
+-            const: google,gs101-pinctrl
++            enum:
++              - google,gs101-pinctrl
++              - samsung,exynos8890-pinctrl
+     then:
+       required:
+         - clocks

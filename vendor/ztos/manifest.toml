@@ -1,0 +1,12 @@
+# ztOSIAL manifest: Samsung Galaxy S7 (SM-G930W8), Exynos 8890.
+# Untested device identity only. Add interfaces after their Linux devices and
+# backends have been validated on this model; ztOS hides absent capabilities.
+
+[device]
+codename = "samsung-herolight"
+name = "Samsung Galaxy S7"
+form_factor = "phone"
+scale = 2.5
+
+[gsi]
+min = "0.2.0"

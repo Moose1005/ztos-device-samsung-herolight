@@ -1,0 +1,30 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install host build tools
+        run: sudo apt-get update && sudo apt-get install -y flex bison bc libssl-dev
+      - name: Check repository
+        run: bash scripts/check.sh
+      - name: Build kernel, Herolte DTB and uniLoader
+        run: bash scripts/build-bringup.sh all
+        env:
+          JOBS: 4
+      - name: Upload compile evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: herolight-compile-evidence
+          path: |
+            out/Image
+            out/exynos8890-herolte.dtb
+            out/uniLoader
+            out/uniLoader.gz
+            out/herolte-bringup.config

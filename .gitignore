@@ -1,0 +1,9 @@
+build/
+out/
+/.config
+*.img
+*.img.zst
+*.img.xz
+*.log
+__pycache__/
+.DS_Store
